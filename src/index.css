@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom palette matching user requirements */
+  --color-cyber-dark: #130132;
+  --color-cyber-deep: #0b001a;
+  --color-cyber-royal: #2a085c;
+  --color-cyber-purple: #8B5CF6;
+  --color-cyber-glow: #a78bfa;
+  --color-cyber-magenta: #d946ef;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cyber-deep);
+    color: #f3f4f6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b001a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3b1c6e;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+  }
+}
+
+/* Glassmorphism panel styles */
+.glass-panel {
+  background: rgba(26, 12, 59, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(35, 18, 79, 0.6);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+  transform: translateY(-4px);
+}
+
+/* Glow effects */
+.radial-glow {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(19, 1, 50, 0) 70%);
+}
+
+.magenta-radial-glow {
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.1) 0%, rgba(19, 1, 50, 0) 70%);
+}
+
+/* Scroll smooth fallback */
+html {
+  scroll-behavior: smooth;
+}
+
